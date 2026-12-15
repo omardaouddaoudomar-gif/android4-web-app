@@ -131,10 +131,12 @@ jobs:
           }
           EOF
 
-          gradle wrapper --gradle-version 6.7.1
+          curl -fsSL https://services.gradle.org/distributions/gradle-6.7.1-bin.zip -o gradle.zip
+          unzip -q gradle.zip -d /tmp/gradle
+          GRADLE_BIN="/tmp/gradle/gradle-6.7.1/bin/gradle"
 
           for i in 1 2 3 4 5; do
-            ./gradlew assembleRelease --no-daemon && break
+            $GRADLE_BIN assembleRelease --no-daemon && break
             echo "إعادة المحاولة رقم $i بعد 10 ثوانٍ..."
             sleep 10
           done
