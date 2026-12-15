@@ -20,12 +20,12 @@ jobs:
       - name: Generate Android 4.0 Project & Build APK
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
-          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          export AindexNDROID_SDK_ROOT=$ANDROID_HOME
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME "platforms;android-28" "build-tools;28.0.3" || true
 
           mkdir -p app/src/main/java/com/app/web
           mkdir -p app/src/main/assets
-          cp index.html app/src/main/assets/index.html
+          if [ -f index.html ]; then cp index.html app/src/main/assets/index.html; else echo "<h1>تطبيقي لأندرويد 4.0</h1>" > app/src/main/assets/index.html; fi
 
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
